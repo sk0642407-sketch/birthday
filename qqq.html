@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday My Love ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Poppins, sans-serif;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    color:#fff;
+}
+
+.card{
+    background:rgba(255,255,255,0.18);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    padding:25px;
+    width:90%;
+    max-width:350px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.3);
+    animation:zoom 1s ease;
+    z-index:2;
+}
+
+@keyframes zoom{
+    from{transform:scale(.7);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+
+.photo{
+    width:130px;
+    height:130px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #fff;
+    margin-bottom:10px;
+}
+
+.heart{
+    font-size:40px;
+    animation:beat 1s infinite;
+}
+
+@keyframes beat{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.3)}
+}
+
+h1{font-size:24px;margin:10px 0}
+p{font-size:14px;line-height:1.6}
+
+.btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:10px 22px;
+    background:#ff1f5a;
+    color:#fff;
+    border-radius:30px;
+    text-decoration:none;
+}
+
+/* popup */
+.popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:5;
+}
+
+.popup-box{
+    background:#fff;
+    color:#333;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    width:80%;
+    max-width:300px;
+}
+
+.popup-box button{
+    margin-top:15px;
+    padding:8px 18px;
+    border:none;
+    background:#ff1f5a;
+    color:#fff;
+    border-radius:20px;
+}
+
+/* confetti */
+.confetti{
+    position:fixed;
+    width:10px;
+    height:10px;
+    top:-10px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    to{transform:translateY(110vh) rotate(360deg)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 music -->
+<audio autoplay loop>
+ <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<script>
+for(let i=0;i<80;i++){
+ let c=document.createElement("div");
+ c.className="confetti";
+ c.style.left=Math.random()*100+"vw";
+ c.style.animationDuration=(Math.random()*3+2)+"s";
+ c.style.backgroundColor=["#ff0","#f0f","#0ff","#fff","#f00"][Math.floor(Math.random()*5)];
+ document.body.appendChild(c);
+}
+</script>
+
+<div class="card">
+    <!-- 💖 REAL PHOTO -->
+    <img src="https://drive.google.com/file/d/1LaKBjvlfd96AfpOX7nqRdT3QUza9KkSB/view?usp=drivesdk" class="photo">
+
+    <div class="heart">❤️</div>
+    <h1>Happy Birthday My Love 🎂</h1>
+    <p>
+        Tum meri life ka sabse khoobsurat gift ho 💕<br>
+        Tumhari smile meri duniya hai 😘<br>
+        Hamesha khush raho ✨
+    </p>
+    <p>I Love You Forever 💖</p>
+
+    <a href="#" class="btn" onclick="openPop()">Click Here 💌</a>
+</div>
+
+<div class="popup" id="pop">
+ <div class="popup-box">
+  <h3>💍 Special Question</h3>
+  <p>Will you stay with me forever? ❤️</p>
+  <button onclick="closePop()">Yes Forever 😘</button>
+ </div>
+</div>
+
+<script>
+function openPop(){document.getElementById("pop").style.display="flex"}
+function closePop(){document.getElementById("pop").style.display="none"}
+</script>
+
+</body>
+</html>
